@@ -44,6 +44,8 @@ ESRGAN/
 │   └── pirm/                          # Preparation, interpolation, PI et PIRM
 ├── notebooks/
 │   └── analyse_donnees_esrgan.ipynb   # Analyse des datasets
+├── report/
+│   └── rapport.pdf                    # Rapport anonymise avec resultats detailles
 ├── checkpoints/                       # Poids produits par les entrainements
 │   ├── psnr/
 │   ├── esrgan/
@@ -63,6 +65,12 @@ ESRGAN/
 Les contenus volumineux de `data/datasets`, `checkpoints`, `results` et
 `external/PIRM2018` sont resumes dans cette vue et ne sont pas detailles fichier
 par fichier.
+
+## Resultats
+
+Les resultats experimentaux, les comparaisons visuelles, les courbes
+d'entrainement et l'analyse complete sont disponibles dans
+[`report/rapport.pdf`](report/rapport.pdf).
 
 ## Compatibilite article
 
