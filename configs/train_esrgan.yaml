@@ -1,0 +1,10 @@
+hr_dir: data/datasets/ESRGAN_fused/HR
+psnr_ckpt: checkpoints/psnr/psnr_final.pth
+save_dir: checkpoints/esrgan
+num_iters: 300000
+batch_size: 8
+accum_steps: 2
+patch_size: 128
+num_workers: 8
+seed: 42
+amp: true

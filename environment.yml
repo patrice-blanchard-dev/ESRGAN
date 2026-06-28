@@ -1,0 +1,23 @@
+name: gpu13
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  - matplotlib=3.10.8
+  - jupyterlab=4.5.7
+  - ipykernel=7.2.0
+  - nbconvert=7.17.1
+  - pip:
+      # PyTorch CUDA 13.0 wheels are hosted outside the default PyPI index.
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.9.0+cu130
+      - torchvision==0.24.0+cu130
+      - torchaudio==2.9.0+cu130
+      - numpy==2.3.3
+      - Pillow==11.3.0
+      - scikit-image==0.26.0
+      - pandas==3.0.3
+      - tqdm==4.67.3

@@ -1,0 +1,36 @@
+# Python caches and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local experiment artefacts
+checkpoints/
+results/
+wandb/
+runs/
+*.pth
+*.pt
+*.ckpt
+
+# Datasets and large third-party resources
+data/datasets/
+external/PIRM2018/
+
+# Local logs and ad-hoc history
+train-eval text files/
+.Rhistory
