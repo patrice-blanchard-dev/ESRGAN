@@ -54,7 +54,6 @@ ESRGAN/
 │   ├── comparisons/                   # Comparaisons et cartes d'erreur
 │   ├── pirm/                          # Sorties et metriques PIRM
 │   └── annexes/                       # Courbes utilisees dans le rapport
-├── train-eval text files/             # Journaux d'entrainement/evaluation
 ├── external/
 │   └── PIRM2018/                      # Evaluation MATLAB officielle PIRM
 ├── environment.yml                    # Environnement Conda reproductible
