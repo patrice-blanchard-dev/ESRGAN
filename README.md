@@ -1,28 +1,28 @@
 # ESRGAN reproduction
 
-Reproduction PyTorch de l'article:
+Reproduction PyTorch de l'article :
 
 Wang et al., "ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks",
 ECCV Workshops 2018.
 
-Objectif du projet: rester compatible avec les choix techniques de l'article pour
-ESRGAN x4, avec un seul ecart volontaire: le downsampling bicubique utilise
+Objectif du projet : rester compatible avec les choix techniques de l'article pour
+ESRGAN x4, avec un seul écart volontaire : le downsampling bicubique utilise
 `PIL.Image.BICUBIC` au lieu du bicubique MATLAB.
 
 ## Structure
 
 ```text
 ESRGAN/
-├── configs/                           # Configurations des entrainements
+├── configs/                           # Configurations des entraînements
 │   ├── train_psnr.yaml
 │   └── train_esrgan.yaml
 ├── data/
 │   ├── datasets.py                    # Dataset PyTorch et couples LR/HR
-│   └── datasets/                      # Donnees locales non versionnees
-│       ├── archives/                  # Archives telechargees
+│   └── datasets/                      # Données locales non versionnées
+│       ├── archives/                  # Archives téléchargées
 │       ├── DIV2K_valid_HR/
 │       ├── DIV2K_valid_LR_bicubic_X4/
-│       ├── ESRGAN_fused/HR/           # Dataset HR fusionne d'entrainement
+│       ├── ESRGAN_fused/HR/           # Dataset HR fusionné d'entraînement
 │       ├── Flickr2K_train_HR/
 │       ├── OutdoorSceneTrain_v2/
 │       └── PIRM/
@@ -35,55 +35,55 @@ ESRGAN/
 │   └── gan_loss.py                    # Perte relativiste RaGAN
 ├── utils/
 │   ├── image_utils.py                 # Sauvegarde et utilitaires image
-│   └── reproducibility.py             # Graines et mode deterministe
+│   └── reproducibility.py             # Graines et mode déterministe
 ├── scripts/
-│   ├── train/                         # Entrainement, finetuning et controles
-│   ├── eval/                          # Evaluation PSNR et SSIM
-│   ├── inference/                     # Inference PSNR/ESRGAN
+│   ├── train/                         # Entraînement, finetuning et contrôles
+│   ├── eval/                          # Évaluation PSNR et SSIM
+│   ├── inference/                     # Inférence PSNR/ESRGAN
 │   ├── visualization/                 # Comparaisons, crops et heatmaps
-│   └── pirm/                          # Preparation, interpolation, PI et PIRM
+│   └── pirm/                          # Préparation, interpolation, PI et PIRM
 ├── notebooks/
 │   └── analyse_donnees_esrgan.ipynb   # Analyse des datasets
 ├── report/
-│   └── rapport.pdf                    # Rapport anonymise avec resultats detailles
-├── checkpoints/                       # Poids produits par les entrainements
+│   └── rapport.pdf                    # Rapport anonymisé avec résultats détaillés
+├── checkpoints/                       # Poids produits par les entraînements
 │   ├── psnr/
 │   ├── esrgan/
 │   └── interp/
 ├── results/
-│   ├── psnr/                          # Images produites par le modele PSNR
+│   ├── psnr/                          # Images produites par le modèle PSNR
 │   ├── esrgan/                        # Images produites par ESRGAN
 │   ├── comparisons/                   # Comparaisons et cartes d'erreur
 │   ├── pirm/                          # Sorties et metriques PIRM
-│   └── annexes/                       # Courbes utilisees dans le rapport
+│   └── annexes/                       # Courbes utilisées dans le rapport
 ├── external/
-│   └── PIRM2018/                      # Evaluation MATLAB officielle PIRM
+│   └── PIRM2018/                      # Évaluation MATLAB officielle PIRM
 ├── environment.yml                    # Environnement Conda reproductible
 └── README.md
 ```
 
 Les contenus volumineux de `data/datasets`, `checkpoints`, `results` et
-`external/PIRM2018` sont resumes dans cette vue et ne sont pas detailles fichier
+`external/PIRM2018` sont résumés dans cette vue et ne sont pas détaillés fichier
 par fichier.
 
-## Resultats
+## Résultats
 
-Les resultats experimentaux, les comparaisons visuelles, les courbes
-d'entrainement et l'analyse complete sont disponibles dans
+Les résultats expérimentaux, les comparaisons visuelles, les courbes
+d'entraînement et l'analyse complète sont disponibles dans
 [`report/rapport.pdf`](report/rapport.pdf).
 
-## Compatibilite article
+## Compatibilité article
 
-| Element | Article | Projet |
+| Élément | Article | Projet |
 | --- | --- | --- |
 | Facteur SR | x4 | x4 |
-| Generateur | SRResNet high-level + RRDB | `ESRGANGenerator` |
-| Blocs | RRDB, 3 RDB imbriques | `RRDB` |
+| Générateur | SRResNet high-level + RRDB | `ESRGANGenerator` |
+| Blocs | RRDB, 3 RDB imbriqués | `RRDB` |
 | RDB | 5 convolutions denses | `ResidualDenseBlock5C` |
-| BatchNorm generateur | Non | Non |
+| BatchNorm générateur | Non | Non |
 | Upsampling | nearest + conv | nearest + conv |
 | Residual scaling | Oui | `0.2` |
-| Initialisation reduite | Oui | Kaiming * `0.1` |
+| Initialisation réduite | Oui | Kaiming * `0.1` |
 | Discriminateur | Relativistic average GAN | `RelativisticAverageGANLoss` |
 | Perte perceptuelle | VGG avant activation | VGG19 before `relu5_4` |
 | Perte totale | `Lpercep + lambda * Lgan + eta * L1` | Identique |
@@ -93,28 +93,28 @@ d'entrainement et l'analyse complete sont disponibles dans
 | Batch size | `16` | `16` effectif |
 | Pretrain PSNR | L1 | L1 |
 | LR PSNR | `2e-4` | `2e-4` |
-| Decay PSNR | /2 tous les `200k` | /2 a `200k`, `400k` |
+| Decay PSNR | /2 tous les `200k` | /2 à `200k`, `400k` |
 | LR ESRGAN | `1e-4` | `1e-4` |
-| Decay ESRGAN | /2 a `50k`, `100k`, `200k`, `300k` | Identique |
+| Decay ESRGAN | /2 à `50k`, `100k`, `200k`, `300k` | Identique |
 | Datasets | DIV2K + Flickr2K + OST | DIV2K + Flickr2K + OST |
 | Downsampling LR | Bicubique MATLAB | `PIL.Image.BICUBIC` |
 
 ## Installation
 
-Creation recommandee de l'environnement reproductible:
+Création recommandée de l'environnement reproductible :
 
 ```bash
 conda env create -f environment.yml
 conda activate gpu13
 ```
 
-## Preparation GitHub
+## Préparation GitHub
 
-Les poids, datasets, resultats et journaux locaux sont exclus par `.gitignore`.
-Le depot public doit donc contenir le code, les configurations, le README et les
-scripts reproductibles, mais pas les fichiers volumineux generes localement.
+Les poids, datasets, résultats et journaux locaux sont exclus par `.gitignore`.
+Le dépôt public doit donc contenir le code, les configurations, le README et les
+scripts reproductibles, mais pas les fichiers volumineux générés localement.
 
-Avant le premier push, verifier que le dossier Git est initialise correctement:
+Avant le premier push, vérifier que le dossier Git est initialisé correctement :
 
 ```bash
 git init
@@ -122,26 +122,26 @@ git status --short
 ```
 
 Si des checkpoints ou datasets apparaissent dans `git status`, ne pas les
-committer: ils doivent rester locaux ou etre publies separement comme artefacts.
+committer : ils doivent rester locaux ou être publiés séparément comme artefacts.
 
-## Donnees
+## Données
 
-### Telechargement des datasets
+### Téléchargement des datasets
 
 
-| Dataset | Role | Source et archive | Dossier attendu sous `data/datasets` | Images attendues | Verification |
+| Dataset | Rôle | Source et archive | Dossier attendu sous `data/datasets` | Images attendues | Vérification |
 | --- | --- | --- | --- | ---: | --- |
-| DIV2K train HR | Entrainement | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_train_HR.zip), `DIV2K_train_HR.zip` | `DIV2K_train_HR/` | 800 | HTTP 206, ZIP |
-| DIV2K validation HR | Evaluation | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip), `DIV2K_valid_HR.zip` | `DIV2K_valid_HR/` | 100 | HTTP 206, ZIP |
-| DIV2K validation LR x4 | Inference et comparaisons | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_LR_bicubic_X4.zip), `DIV2K_valid_LR_bicubic_X4.zip` | `DIV2K_valid_LR_bicubic_X4/DIV2K_valid_LR_bicubic/X4/` | 100 | HTTP 206, ZIP |
-| Flickr2K | Entrainement | [Archive officielle EDSR](https://cv.snu.ac.kr/research/EDSR/Flickr2K.tar), `Flickr2K.tar`; [miroir Hugging Face teste](https://huggingface.co/datasets/yangtao9009/Flickr2K/resolve/main/Flickr2K.zip?download=true), `Flickr2K.zip` | `Flickr2K/` (miroir), `Flickr2K/Flickr2K_HR/` (officiel) ou `Flickr2K_train_HR/` | 2 650 | Officiel confirme mais serveur indisponible pendant le test; miroir HTTP 206, ZIP de 11,6 Go |
-| OST | Entrainement | [Projet officiel SFTGAN](https://mmlab.ie.cuhk.edu.hk/projects/SFTGAN/), puis [Google Drive](https://drive.google.com/drive/folders/1iZfzAxAwOpeutz27HC56_y5RNqnsPPKr) ou [Baidu](https://pan.baidu.com/s/1neUq5tZ4yTnOEAntZpK_rQ) | `OutdoorSceneTrain_v2/` | 10 324 dans la version utilisee | Pages HTTP 200, telechargement manuel |
-| PIRM (optionnel) | Evaluation perceptuelle | [Archive PIRM](https://www.dropbox.com/scl/fi/cmcho8ohzv3wdral1f3a4/PIRM_dataset.zip?rlkey=8efg8qdkufaq1btdzdf77n2jx&e=1&dl=1), `PIRM_dataset.zip` | `PIRM/Validation/` et `PIRM/Test/` | 100 par split | HTTP 206 apres redirection Dropbox |
+| DIV2K train HR | Entraînement | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_train_HR.zip), `DIV2K_train_HR.zip` | `DIV2K_train_HR/` | 800 | HTTP 206, ZIP |
+| DIV2K validation HR | Évaluation | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip), `DIV2K_valid_HR.zip` | `DIV2K_valid_HR/` | 100 | HTTP 206, ZIP |
+| DIV2K validation LR x4 | Inférence et comparaisons | [Source officielle ETHZ](https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_LR_bicubic_X4.zip), `DIV2K_valid_LR_bicubic_X4.zip` | `DIV2K_valid_LR_bicubic_X4/DIV2K_valid_LR_bicubic/X4/` | 100 | HTTP 206, ZIP |
+| Flickr2K | Entraînement | [Archive officielle EDSR](https://cv.snu.ac.kr/research/EDSR/Flickr2K.tar), `Flickr2K.tar`; [miroir Hugging Face testé](https://huggingface.co/datasets/yangtao9009/Flickr2K/resolve/main/Flickr2K.zip?download=true), `Flickr2K.zip` | `Flickr2K/` (miroir), `Flickr2K/Flickr2K_HR/` (officiel) ou `Flickr2K_train_HR/` | 2 650 | Officiel confirmé mais serveur indisponible pendant le test ; miroir HTTP 206, ZIP de 11,6 Go |
+| OST | Entraînement | [Projet officiel SFTGAN](https://mmlab.ie.cuhk.edu.hk/projects/SFTGAN/), puis [Google Drive](https://drive.google.com/drive/folders/1iZfzAxAwOpeutz27HC56_y5RNqnsPPKr) ou [Baidu](https://pan.baidu.com/s/1neUq5tZ4yTnOEAntZpK_rQ) | `OutdoorSceneTrain_v2/` | 10 324 dans la version utilisée | Pages HTTP 200, téléchargement manuel |
+| PIRM (optionnel) | Évaluation perceptuelle | [Archive PIRM](https://www.dropbox.com/scl/fi/cmcho8ohzv3wdral1f3a4/PIRM_dataset.zip?rlkey=8efg8qdkufaq1btdzdf77n2jx&e=1&dl=1), `PIRM_dataset.zip` | `PIRM/Validation/` et `PIRM/Test/` | 100 par split | HTTP 206 après redirection Dropbox |
 
 
-### Verification des dossiers extraits
+### Vérification des dossiers extraits
 
-Verifier les nombres d'images avant de construire le dossier fusionne:
+Vérifier les nombres d'images avant de construire le dossier fusionné :
 
 ```bash
 find data/datasets/DIV2K_train_HR -maxdepth 1 -type f | wc -l
@@ -156,8 +156,8 @@ find data/datasets/PIRM/Test/Original -maxdepth 1 -type f | wc -l
 Les valeurs attendues sont respectivement `800`, `100`, `100`, `2650`,
 `10324`, `100` et `100`.
 
-Le script de fusion fonctionne en dry-run par defaut et ne modifie aucun
-fichier. Cette commande verifie les sources et affiche le plan de fusion:
+Le script de fusion fonctionne en dry-run par défaut et ne modifie aucun
+fichier. Cette commande vérifie les sources et affiche le plan de fusion :
 
 ```bash
 python scripts/pirm/build_fused_dataset.py \
@@ -165,8 +165,8 @@ python scripts/pirm/build_fused_dataset.py \
   --fused_dir data/datasets/ESRGAN_fused/HR
 ```
 
-La variante stricte echoue si DIV2K ne contient pas 800 images ou Flickr2K
-2 650 images:
+La variante stricte échoue si DIV2K ne contient pas 800 images ou Flickr2K
+2 650 images :
 
 ```bash
 python scripts/pirm/build_fused_dataset.py \
@@ -175,28 +175,28 @@ python scripts/pirm/build_fused_dataset.py \
   --strict
 ```
 
-Apres verification, ajouter `--apply` pour creer les liens symboliques dans
+Après vérification, ajouter `--apply` pour créer les liens symboliques dans
 `data/datasets/ESRGAN_fused/HR`.
 
-Le dossier d'entrainement est:
+Le dossier d'entraînement est :
 
 ```text
 data/datasets/ESRGAN_fused/HR/
 ```
 
-Il contient les images HR de DIV2K, Flickr2K et OST. Les images LR sont generees
-a la volee par downsampling bicubique PIL x4.
+Il contient les images HR de DIV2K, Flickr2K et OST. Les images LR sont générées
+à la volée par downsampling bicubique PIL x4.
 
 
-## Verification rapide
+## Vérification rapide
 
-Verifier PyTorch/CUDA:
+Vérifier PyTorch/CUDA :
 
 ```bash
 python -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA non disponible')"
 ```
 
-Verifier le dataset et les shapes:
+Vérifier le dataset et les shapes :
 
 ```bash
 python scripts/train/sanity_check_esrgan.py \
@@ -206,9 +206,9 @@ python scripts/train/sanity_check_esrgan.py \
   --num_workers 0
 ```
 
-## Entrainement PSNR
+## Entraînement PSNR
 
-Test court:
+Test court :
 
 ```bash
 python scripts/train/train_psnr.py \
@@ -221,7 +221,7 @@ python scripts/train/train_psnr.py \
   --seed 42
 ```
 
-Entrainement complet conseille pour i7 + RTX 3060 12 Go:
+Entraînement complet conseillé pour i7 + RTX 3060 12 Go :
 
 ```bash
 python scripts/train/train_psnr.py \
@@ -242,11 +242,11 @@ python scripts/eval/eval_checkpoints.py \
   --ckpt_dir checkpoints/psnr
 ```
 
-Le meilleur checkpoint est psnr_iter_350000.pth
+Le meilleur checkpoint est `psnr_iter_350000.pth`.
 
-## Entrainement ESRGAN
+## Entraînement ESRGAN
 
-Test court:
+Test court :
 
 ```bash
 python scripts/train/train_esrgan.py \
@@ -261,7 +261,7 @@ python scripts/train/train_esrgan.py \
   --seed 42
 ```
 
-Entrainement complet conseille pour i7 + RTX 3060 12 Go:
+Entraînement complet conseillé pour i7 + RTX 3060 12 Go :
 
 ```bash
 python scripts/train/train_esrgan.py \
@@ -276,37 +276,37 @@ python scripts/train/train_esrgan.py \
   --seed 42
 ```
 
-Entrainement complet. Le batch physique est `8`, mais `--accum_steps 2` garde
-un batch effectif de `16`, comme dans l'article:
+Entraînement complet. Le batch physique est `8`, mais `--accum_steps 2` garde
+un batch effectif de `16`, comme dans l'article :
 
 
-AMP est active par defaut sur CUDA. Pour la desactiver:
+AMP est activé par défaut sur CUDA. Pour le désactiver :
 
 ```bash
 --no_amp
 ```
 
-## Reproductibilite
+## Reproductibilité
 
-Les scripts d'entrainement acceptent `--seed` pour fixer Python, NumPy,
-PyTorch et les workers du DataLoader. La valeur par defaut est `42`.
+Les scripts d'entraînement acceptent `--seed` pour fixer Python, NumPy,
+PyTorch et les workers du DataLoader. La valeur par défaut est `42`.
 
 ```bash
 --seed 42
 ```
 
-Pour demander des kernels plus deterministes, ajouter `--deterministic`. Cette
-option peut ralentir l'entrainement et des differences mineures peuvent rester
-selon le GPU, CUDA et les bibliotheques bas niveau.
+Pour demander des kernels plus déterministes, ajouter `--deterministic`. Cette
+option peut ralentir l'entraînement et des différences mineures peuvent rester
+selon le GPU, CUDA et les bibliothèques bas niveau.
 
 ```bash
 --seed 42 --deterministic
 ```
 
-## Evaluation
+## Évaluation
 
-Evaluation deterministe pleine image, sans crop aleatoire ni augmentation. Par
-defaut, PSNR/SSIM sont calcules sur le canal Y avec un crop de bordure de 4 px.
+Évaluation déterministe pleine image, sans crop aléatoire ni augmentation. Par
+défaut, PSNR/SSIM sont calculés sur le canal Y avec un crop de bordure de 4 px.
 
 ```bash
 python scripts/eval/eval_checkpoints.py \
@@ -314,7 +314,7 @@ python scripts/eval/eval_checkpoints.py \
   --ckpt_dir checkpoints/esrgan
 ```
 
-Pour evaluer en RGB:
+Pour évaluer en RGB :
 
 ```bash
 python scripts/eval/eval_checkpoints.py \
@@ -323,7 +323,7 @@ python scripts/eval/eval_checkpoints.py \
   --rgb
 ```
 
-## Inference
+## Inférence
 
 ```bash
 python scripts/inference/inference_esrgan.py \
@@ -334,37 +334,37 @@ python scripts/inference/inference_esrgan.py \
 
 ## Protocole PIRM
 
-Le projet contient maintenant un pipeline PIRM local. Le script verifie la
-presence du dataset PIRM et peut le telecharger automatiquement depuis l'URL
-Dropbox configuree si `data/datasets/PIRM` est absent.
+Le projet contient maintenant un pipeline PIRM local. Le script vérifie la
+présence du dataset PIRM et peut le télécharger automatiquement depuis l'URL
+Dropbox configurée si `data/datasets/PIRM` est absent.
 
-### Evaluation PIRM locale complete
+### Évaluation PIRM locale complète
 
-Dry-run, sans creer de fichiers:
+Dry-run, sans créer de fichiers :
 
 ```bash
 python scripts/pirm/run_pirm_validation.py \
   --dry_run
 ```
 
-Execution complete sur `PIRM/Validation`:
+Exécution complète sur `PIRM/Validation` :
 
 ```bash
 python scripts/pirm/run_pirm_validation.py
 ```
 
-Ce script effectue les etapes suivantes:
+Ce script effectue les étapes suivantes :
 
-1. verifie ou telecharge `data/datasets/archives/PIRM_dataset.zip`;
-2. extrait/verifie `data/datasets/PIRM/Validation`;
-3. genere les sorties PSNR sur PIRM validation;
-4. genere les sorties ESRGAN sur PIRM validation;
-5. cree le checkpoint interpole PSNR/ESRGAN;
-6. genere les sorties interpolees;
+1. vérifie ou télécharge `data/datasets/archives/PIRM_dataset.zip`;
+2. extrait/vérifie `data/datasets/PIRM/Validation`;
+3. génère les sorties PSNR sur PIRM validation;
+4. génère les sorties ESRGAN sur PIRM validation;
+5. crée le checkpoint interpolé PSNR/ESRGAN;
+6. génère les sorties interpolées;
 7. applique la back-projection;
 8. calcule PSNR/SSIM PIRM-like avec `scripts/pirm/evaluate_pirm.py`.
 
-Les resultats sont ecrits dans:
+Les résultats sont écrits dans :
 
 ```text
 results/pirm/validation_psnr_iter_350000/
@@ -386,19 +386,19 @@ python scripts/pirm/run_pirm_validation.py \
   --no_download
 ```
 
-### Preparation pour l'evaluation officielle MATLAB
+### Préparation pour l'évaluation officielle MATLAB
 
-L'evaluation officielle Ma/NIQE/PI du challenge PIRM se fait avec l'outil
-MATLAB externe `PIRM2018`. Le projet peut preparer les dossiers attendus par cet
+L'évaluation officielle Ma/NIQE/PI du challenge PIRM se fait avec l'outil
+MATLAB externe `PIRM2018`. Le projet peut préparer les dossiers attendus par cet
 outil.
 
-Dry-run:
+Dry-run :
 
 ```bash
 python scripts/pirm/prepare_pirm_official_eval.py
 ```
 
-Creation effective des liens symboliques:
+Création effective des liens symboliques :
 
 ```bash
 python scripts/pirm/prepare_pirm_official_eval.py \
@@ -407,14 +407,14 @@ python scripts/pirm/prepare_pirm_official_eval.py \
   --apply
 ```
 
-Le script prepare:
+Le script prépare :
 
 ```text
 external/PIRM2018/self_validation_HR/
 external/PIRM2018/your_results/
 ```
 
-Ensuite, installer l'outil officiel si ce n'est pas deja fait:
+Ensuite, installer l'outil officiel si ce n'est pas déjà fait :
 
 ```bash
 mkdir -p external
@@ -422,14 +422,14 @@ git clone https://github.com/roimehrez/PIRM2018 external/PIRM2018
 git clone https://github.com/chaoma99/sr-metric external/PIRM2018/utils/sr-metric-master
 ```
 
-Puis lancer depuis le terminal:
+Puis lancer depuis le terminal :
 
 ```bash
 cd external/PIRM2018
 matlab -batch "evaluate_results"
 ```
 
-Ou depuis l'interface MATLAB:
+Ou depuis l'interface MATLAB :
 
 ```matlab
 cd('/home/patrice/4-RCP211/ESRGAN/external/PIRM2018')
@@ -446,18 +446,18 @@ PI = 0.5 * ((10 - Ma) + NIQE)
 
 Les scores Ma/NIQE/PI strictement officiels doivent venir de l'outil MATLAB
 PIRM. Le script Python `evaluate_pirm.py` calcule PSNR/SSIM et peut combiner des
-scores Ma/NIQE fournis en CSV, mais il ne remplace pas l'evaluation officielle
+scores Ma/NIQE fournis en CSV, mais il ne remplace pas l'évaluation officielle
 du challenge.
 
 Sans licence MATLAB, remplir les gabarits suivants avec des scores officiels
-externes:
+externes :
 
 ```text
 results/pirm/metrics/official_ma.csv
 results/pirm/metrics/official_niqe.csv
 ```
 
-Deux formats sont acceptes:
+Deux formats sont acceptés :
 
 ```csv
 filename,score
@@ -484,7 +484,7 @@ python scripts/pirm/evaluate_pirm.py \
 
 ## Note importante sur les checkpoints
 
-La version actuelle du code utilise le RRDBNet strictement conforme a
-l'architecture ESRGAN: RRDB + upsampling nearest-conv + `conv_hr` + `conv_last`.
+La version actuelle du code utilise le RRDBNet strictement conforme à
+l'architecture ESRGAN : RRDB + upsampling nearest-conv + `conv_hr` + `conv_last`.
 Les checkpoints produits avec une ancienne architecture ne sont pas compatibles
-et doivent etre recrees par pre-entrainement PSNR puis fine-tuning ESRGAN.
+et doivent être recréés par pré-entraînement PSNR puis fine-tuning ESRGAN.
